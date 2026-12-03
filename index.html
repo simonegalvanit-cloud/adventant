@@ -202,7 +202,7 @@ const HER = "my kitty cat";
 const YEAR = 2026;
 const SONG = "song.mp3";                       // put song.mp3 next to index.html
 const NTFY = "kittycat-letters-d5570915a5";   // ntfy channel for notifications
-const LINKS = { song: "https://open.spotify.com/search/did%20i%20tell%20u%20that%20i%20miss%20u%20adore", video: "" };      // paste links here
+const LINKS = { song: "https://open.spotify.com/search/did%20i%20tell%20u%20that%20i%20miss%20u%20adore", video: "", manifest: "" };      // paste links here
 const PHOTOS = { 1: "", 2: "", 3: "" };          // e.g. "photo1.jpg"
 
 const DAYS = [
@@ -210,23 +210,23 @@ const DAYS = [
  {t:"Press play before bed", n:"I recorded you a voice note to fall asleep to. Get cozy, turn the lights off, and let me be the last thing you hear tonight.", i:"mic", media:{type:"audio",src:"dec2.mp3",label:"for falling asleep"}},
  {t:"I sang for you", n:"Yes, really. I sang this one just for you.", i:"video", media:{type:"video",src:"dec3.mp4"}},
  {t:"A song for you", n:"Today's letter is a song. Put your airpods on, close your eyes and visualize that specific day in Fuji 🤍", i:"note", media:{type:"audio",src:"dec4.mp3",label:"did i tell u that i miss u"}, link:"song", lt:"listen on spotify"},
- {t:"Movie night", n:"Tonight we press play at exactly the same second. You pick the film, I bring the commentary.", c:"One video-call movie night", cs:"your pick of film", i:"film"},
+ {t:"Press play", n:"A little video from me to you. Get comfy, turn the volume up and press play.", i:"video", media:{type:"video",src:"dec5.mp4"}},
  {t:"Dinner's on me", n:"I can't cook for you from here, so this is the next best thing. Order whatever you're craving.", c:"Uber Eats gift card", cs:"the code is in your messages", i:"bowl"},
  {t:"10 reasons", n:"I wrote down ten reasons I love you. Stopping at ten was the hard part. I'm reading them to you tonight.", i:"list"},
- {t:"Good morning", n:"Pick an hour, any hour, and I'll call to say good morning. Even if it's early. Especially if it's early.", c:"One good-morning call", cs:"you pick the time", i:"sun"},
+ {t:"Manifesting together", n:"Today we manifest together. Watch this video first, then call me and we'll do it at the same time, from wherever we are.", c:"One manifestation session, together", cs:"on call", i:"star", link:"manifest", lt:"watch the video"},
  {t:"Gratta e vinci", n:"Scratch the silver with your finger. Every ticket is a winner, I made sure of it.", i:"star", scratch:true},
  {t:"A little video", n:"I made you a video. Fair warning: it's a bit silly and a lot sweet.", i:"video", link:"video", lt:"watch it"},
  {t:"Game night", n:"Tonight we play online. Loser sings a song of the winner's choice, on camera.", c:"One online game night", cs:"loser sings", i:"game"},
- {t:"Us", n:"Almost halfway through December, so here's my favourite picture of us. I look at it more often than I'd admit.", photo:1},
+ {t:"Movie night", n:"Tonight we press play at exactly the same second. You pick the film, I bring the commentary.", c:"One video-call movie night", cs:"your pick of film", i:"film"},
  {t:"Shopping spree", n:"A shopping spree at Euromart, on me. Fill the basket with whatever makes you happy.", c:"Euromart shopping spree", cs:"paid by me", i:"bag"},
- {t:"Another one", n:"Another picture of us, because one wasn't enough. I can't wait to take the next one together.", photo:2},
+ {t:"Us", n:"Halfway through December, so here's my favourite picture of us. I look at it more often than I'd admit.", photo:1},
  {t:"For a heavy day", n:"Save this one for a day that feels hard. You're doing better than you think, I'm proud of you, and I'm only one call away.", i:"moon"},
  {t:"Dinner together", n:"Tonight we cook the same recipe on video call and eat together. Whoever burns something does the dishes.", c:"One cook-together dinner date", cs:"on video call", i:"pot"},
  {t:"Hug coupon", n:"Can't send this one in the post. Valid the moment I see you.", c:"One hug, at least a full minute long", cs:"no expiry date", i:"hearts"},
  {t:"Massage", n:"For when we're together: a proper massage, no rushing, no 'is that enough?'.", c:"One massage", cs:"redeem in person", i:"drop"},
  {t:"Feeling lucky?", n:"A second ticket, kitty cat. Scratch away. Whatever you win, I deliver.", i:"star", scratch:true},
  {t:"Your day", n:"One whole day where you decide everything. Plans, food, films. I just say yes.", c:"One day of whatever you want", cs:"no complaints from me", i:"crown"},
- {t:"One more", n:"Last photo door. Three wasn't enough, but the next ones we'll take together.", photo:3},
+ {t:"One more", n:"Another picture of us, because one wasn't enough. The next ones we'll take together.", photo:2},
  {t:"Hungry kitty", n:"I made you a tiny game. Help the kitty cat eat sticky toffee puddings, but don't let her bite her own tail. Eat 10 to win.", i:"game", snake:true},
  {t:"Our words", n:"A little crossword, and there's only one rule: every answer is a word we use all the time. You know them all.", i:"list", cw:true},
  {t:"Merry Christmas, love", n:"Thank you for loving me across all these kilometres. Your Christmas present is waiting for when I see you.", c:"Lunch or dinner at Le Manna", cs:"just the two of us", i:"plate"}
