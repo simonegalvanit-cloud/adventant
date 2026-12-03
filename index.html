@@ -153,6 +153,7 @@ h1 .sprig{display:inline-block;width:.8em;height:.8em;vertical-align:-.08em;colo
 .sn-pad button:focus-visible{outline:3px dashed var(--red);outline-offset:2px}
 .sn-pad .u{grid-column:2}.sn-pad .l{grid-column:1;grid-row:2}.sn-pad .d{grid-column:2;grid-row:2}.sn-pad .r{grid-column:3;grid-row:2}
 .md{margin:0 0 16px}
+.md.yt iframe{display:block;height:min(62vh,560px);aspect-ratio:9/16;max-width:100%;margin:0 auto;border:8px solid #fff;border-bottom-width:30px;background:#000;box-shadow:0 6px 16px rgba(0,0,0,.25);transform:rotate(-1deg)}
 .md video{display:block;width:100%;max-height:62vh;background:#000;border:8px solid #fff;border-bottom-width:30px;box-shadow:0 6px 16px rgba(0,0,0,.25);transform:rotate(-1deg)}
 
 .cas{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:1.6;border-radius:12px;background:#3b2c2a;box-shadow:0 8px 16px rgba(0,0,0,.3);transform:rotate(-1.5deg);padding:8% 7% 0}
@@ -210,7 +211,7 @@ const DAYS = [
  {t:"Press play before bed", n:"I recorded you a voice note to fall asleep to. Get cozy, turn the lights off, and let me be the last thing you hear tonight.", i:"mic", media:{type:"audio",src:"dec2.mp3",label:"for falling asleep"}},
  {t:"I sang for you", n:"Yes, really. I sang this one just for you.", i:"video", media:{type:"video",src:"dec3.mp4"}},
  {t:"A song for you", n:"Today's letter is a song. Put your airpods on, close your eyes and visualize that specific day in Fuji 🤍", i:"note", media:{type:"audio",src:"dec4.mp3",label:"did i tell u that i miss u"}, link:"song", lt:"listen on spotify"},
- {t:"Press play", n:"A little video from me to you. Get comfy, turn the volume up and press play.", i:"video", media:{type:"video",src:"dec5.mp4"}},
+ {t:"Press play", n:"A little video from me to you. Get comfy, turn the volume up and press play.", i:"video", media:{type:"youtube",id:"Q-oSJn2q6H0"}},
  {t:"Dinner's on me", n:"I can't cook for you from here, so this is the next best thing. Order whatever you're craving.", c:"Uber Eats gift card", cs:"the code is in your messages", i:"bowl"},
  {t:"10 reasons", n:"I wrote down ten reasons I love you. Stopping at ten was the hard part. I'm reading them to you tonight.", i:"list"},
  {t:"Manifesting together", n:"Today we manifest together. Watch this video first, then call me and we'll do it at the same time, from wherever we are.", c:"One manifestation session, together", cs:"on call", i:"star", link:"manifest", lt:"watch the video"},
@@ -321,14 +322,18 @@ const show=d=>{
 };
 let bg={pause(){},resume(){}};
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-const mdHTML=m=>m.type==="video"
+const mdHTML=m=>m.type==="youtube"
+  ?`<div class="md yt" id="md"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.id)}?playsinline=1&rel=0&modestbranding=1" title="video for you" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+  :m.type==="video"
   ?`<div class="md" id="md"><video src="${esc(m.src)}" controls playsinline preload="metadata"></video></div>`
   :`<div class="md" id="md"><audio src="${esc(m.src)}" preload="metadata"></audio>
     <div class="cas" id="cas"><div class="cas-label"><b>${esc(m.label||"for you")}</b><div class="cas-win"><span class="reel"></span><span class="reel"></span></div></div><span class="cas-bot"></span></div>
     <div class="cas-ctl"><button class="play" type="button" id="casP" aria-label="play">${PLAY}</button><div class="cas-bar" id="casB"><i id="casI"></i></div><span class="cas-t" id="casT">0:00</span></div></div>`;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
 const mdInit=x=>{
-  const box=$("md");if(!box)return;const el=box.querySelector("video,audio");
+  const box=$("md");if(!box)return;
+  if(x.media.type==="youtube"){bg.pause();return}
+  const el=box.querySelector("video,audio");
   const lk=document.querySelector(".letter .btn.go");
   el.addEventListener("error",()=>{box.remove()});
   el.addEventListener("loadedmetadata",()=>{if(lk&&x.media.type==="audio")lk.remove()});
@@ -506,7 +511,7 @@ const snInit=()=>{
     if(m&&!(document.activeElement&&document.activeElement.tagName==="INPUT")){e.preventDefault();if(!alive)start();else turn(...m)}});
   reset();draw();
 };
-const hide=()=>{snStop();document.querySelectorAll("#md video,#md audio").forEach(m=>{if(!m.paused){m.pause();bg.resume()}});$("ov").classList.remove("on");last&&last.focus()};
+const hide=()=>{snStop();document.querySelectorAll("#md video,#md audio").forEach(m=>{if(!m.paused){m.pause();bg.resume()}});if(document.querySelector("#md.yt"))bg.resume();$("ov").classList.remove("on");last&&last.focus()};
 
 $("garland").addEventListener("click",e=>{
   const b=e.target.closest(".env");if(!b)return;const d=+b.dataset.d;last=b;
